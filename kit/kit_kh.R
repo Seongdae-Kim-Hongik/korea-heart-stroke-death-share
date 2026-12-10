@@ -1,7 +1,7 @@
-# kh_constraints.R의 행렬·제약 함수(그대로) + 빠진 칸을 허용하는 검사. 적합 함수는 빼고 90_run_R3.R에서만 적합한다.
-# R3 사본. 원본 kh_constraints.R, sha256 077cbe8b427e86d7
-# kh_constraints.R — 성분 인식 Knorr-Held II·III·IV 행렬·제약(2026-11-04, BRCA kh_repair/kh_constraints.R에서 일반화 이식; 원 검증: final_cc2/validation.json)
-# rankdef: II = n, III = cT, IV = n + c(T-1); 성분별 inla.scale.model. 단일 노드 성분은 중단.
+# Matrix and constraint functions of kh_constraints.R (unchanged) plus a check that tolerates missing cells. The fitting function is left out; models are fitted only by kit_fit.R.
+# Copy of the original kh_constraints.R, sha256 077cbe8b427e86d7
+# kh_constraints.R: component-aware Knorr-Held type II, III and IV matrices and constraints (2026-11-04, generalised from an earlier internal implementation)
+# rankdef: II = n, III = cT, IV = n + c(T-1); inla.scale.model per component. A single-node component stops the run.
 # Pure matrix construction; never fits a model. Spatial order = saved graph order.
 # time-major vectorization: st = (time - 1) * n + area.
 kh_components <- function(g) {

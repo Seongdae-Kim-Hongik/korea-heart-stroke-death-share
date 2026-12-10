@@ -1,0 +1,24 @@
+{
+ "title": "How much of South Korea's shift from stroke to heart disease deaths comes from heart disease outside ischaemic heart disease? Analysis code",
+ "upload_type": "software",
+ "version": "v1.0.1",
+ "publication_date": "2026-12-11",
+ "creators": [
+  {
+   "name": "Kim, Seongdae",
+   "affiliation": "SNU College, Seoul National University",
+   "orcid": "0000-0002-1525-0091"
+  }
+ ],
+ "description": "Analysis code (Python and R-INLA) for a district-level study of the share of heart disease deaths among heart plus cerebrovascular deaths in 229 South Korean districts, 2011-2024. Code only; no data, derived panels or result tables are included.",
+ "license": "MIT",
+ "access_right": "open",
+ "publisher": "Zenodo",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/Seongdae-Kim-Hongik/korea-heart-stroke-death-share/tree/v1.0.1",
+   "relation": "isSupplementTo",
+   "resource_type": "software"
+  }
+ ]
+}

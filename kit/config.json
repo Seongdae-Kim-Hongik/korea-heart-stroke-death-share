@@ -35,10 +35,10 @@
   "pop80_share"
  ],
  "group_denominators": {
-  "구조": 13,
-  "민감도": 11,
-  "연도제외": 14,
-  "대안": 11
+  "structure": 13,
+  "sensitivity": 11,
+  "drop_year": 14,
+  "alternative": 11
  },
  "criteria": {
   "credible_same_min": [
@@ -51,11 +51,11 @@
   ]
  },
  "extra_files": [
-  "00_사양_고정.md",
-  "자료대조/01_원표_칸별_CIRC_E.csv",
-  "자료대조/20_VIF.csv",
-  "자료대조/21_변수_칸상태.csv",
-  "코드/01_raw_celljoin_E.py",
-  "코드/02_panel_spec.py"
+  "00_spec_frozen.md",
+  "data_checks/01_raw_cells_CIRC_E.csv",
+  "data_checks/20_VIF.csv",
+  "data_checks/21_variable_cell_status.csv",
+  "code/01_raw_celljoin_E.py",
+  "code/02_panel_spec.py"
  ]
 }

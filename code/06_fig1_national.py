@@ -1,8 +1,8 @@
-"""그림 1: 전국 연도별 몫(Wilson 95% CI 띠) + 로짓-선형 기울기(준이항 95% CI) 표기. 컬러, 패널 문자 A·B 같은 크기, 정수 연도 눈금."""
+"""Figure 1: national yearly shares (Wilson 95% CI bands) with the logit-linear slope (quasi-binomial 95% CI). Colour, panel letters A and B of equal size, integer year ticks."""
 import os, pandas as pd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
-B = os.environ['WORK_DIR']; O = f'{B}/그림'; os.makedirs(O, exist_ok=True)
-T = pd.read_csv(f'{B}/결과_기술/T1_전국_연도별_몫.csv'); S = pd.read_csv(f'{B}/결과_기술/T2_로짓선형_기울기.csv')
+B = os.environ['WORK_DIR']; O = f'{B}/figures'; os.makedirs(O, exist_ok=True)
+T = pd.read_csv(f'{B}/descriptive/T1_national_yearly_share.csv'); S = pd.read_csv(f'{B}/descriptive/T2_logit_linear_slope.csv')
 plt.rcParams.update({'font.family': 'Arial', 'font.size': 11})
 fig, ax = plt.subplots(1, 2, figsize=(12, 4.8))
 def lab(i):

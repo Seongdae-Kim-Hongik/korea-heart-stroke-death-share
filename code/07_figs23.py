@@ -1,10 +1,10 @@
-"""그림 2: 시군구 관측/기대 심장 몫 오즈비(O/E) 지도, A 2011–2013, B 2022–2024(키트 밖 기술 분석). 컬러, 축척막대·N 화살표, 패널 문자 같은 크기.
-그림 3: 가설 변수 12개의 1SD당 OR(95% CrI) — 주모형, 허혈성 정의(D_ihd), 허혈성+시도×연도(D_ihd_sidoyear). 그림 안 설명문 없음."""
+"""Figure 2: maps of the district observed/expected heart-share odds ratio (O/E), A 2011-2013, B 2022-2024 (descriptive analysis outside the kit). Colour, scale bar and N arrow, panel letters of equal size.
+Figure 3: odds ratio per 1 SD (95% CrI) of the 12 hypothesis variables, for the main model, the ischaemic definition (D_ihd) and ischaemic + province x year (D_ihd_sidoyear). No explanatory text inside the figure."""
 import os, unicodedata, numpy as np, pandas as pd, geopandas as gpd, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.colors import TwoSlopeNorm
 from PIL import Image
 NFC = lambda s: unicodedata.normalize('NFC', str(s))
-B = os.environ['WORK_DIR']; OUT = f'{B}/그림'
+B = os.environ['WORK_DIR']; OUT = f'{B}/figures'
 plt.rcParams.update({'font.family': 'Arial', 'font.size': 16})
 def save(fig, n):
     fig.savefig(f'{OUT}/Figure_{n}.png', dpi=300); fig.savefig(f'{OUT}/Figure_{n}.tiff', dpi=600, pil_kwargs={'compression': 'tiff_lzw'})
@@ -13,8 +13,8 @@ def plabel(fig, axes, labs, pt):
     fig.canvas.draw()
     for l, ax in zip(labs, axes): b = ax.get_position(); fig.text(b.x0 - 0.02, b.y1 + 0.005, l, fontsize=pt, fontweight='bold', ha='left', va='bottom')
 
-# 그림 2
-M = pd.read_csv(f'{B}/결과_기술/T3_시군구_OE_변화.csv', dtype={'sigungu_cd': str})
+# Figure 2
+M = pd.read_csv(f'{B}/descriptive/T3_district_OE_change.csv', dtype={'sigungu_cd': str})
 K = pd.read_csv(os.environ['CODE_TABLE'], dtype=str); K['fbd_region'] = K.fbd_region.map(NFC)
 G = gpd.read_file(os.environ['SHP']); G['region'] = G.region.map(NFC)
 xs = np.abs(np.log(pd.concat([M.oe_2011_13, M.oe_2022_24]))).max()
@@ -31,8 +31,8 @@ for ax, col, ti in zip(axes, ['oe_2011_13', 'oe_2022_24'], ['Observed/expected h
     ax.text(.86, .40, 'N', transform=ax.transAxes, ha='center', va='bottom', fontsize=48, fontweight='bold')
 plt.subplots_adjust(left=.03, right=.97, top=.92, bottom=.03, wspace=.08); plabel(fig, axes, 'AB', 44); save(fig, 2)
 
-# 그림 3
-C = pd.read_csv(f'{B}/요약/모형별_계수.csv')
+# Figure 3
+C = pd.read_csv(f'{B}/summary/coefficients_by_model.csv')
 V = [('smoking_rate', 'Current smoking'), ('high_risk_drinking', 'High-risk drinking'), ('obesity_rate', 'Obesity'), ('walking_rate', 'Walking'),
      ('screening_uptake', 'Health-screening uptake'), ('general_recipient_rate', 'Livelihood-benefit recipients'), ('university_graduate_share', 'University graduates'),
      ('general_hosp_per100k', 'General hospitals'), ('urban_population_share_xt', 'Urban population × time'), ('general_recipient_rate_xt', 'Livelihood-benefit recipients × time'),
