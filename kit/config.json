@@ -1,0 +1,61 @@
+{
+ "ho": "36",
+ "mock": false,
+ "panel": "panel.csv",
+ "models": "models.csv",
+ "area_map": "area_map_229.csv",
+ "graphs": {
+  "g593": "graph_593.graph"
+ },
+ "n_area": 229,
+ "year_start": 2011,
+ "n_time": 14,
+ "base_rows": "fit",
+ "base_n_rows": 3200,
+ "main_id": "MAIN",
+ "hyp_vars": [
+  "smoking_rate",
+  "high_risk_drinking",
+  "obesity_rate",
+  "walking_rate",
+  "screening_uptake",
+  "general_recipient_rate",
+  "university_graduate_share",
+  "general_hosp_per100k",
+  "urban_population_share_xt",
+  "general_recipient_rate_xt",
+  "university_graduate_share_xt",
+  "pop80_share_xt"
+ ],
+ "control_vars": [
+  "urban_population_share",
+  "physicians_per_1000",
+  "sex_ratio",
+  "fiscal_autonomy",
+  "pop80_share"
+ ],
+ "group_denominators": {
+  "구조": 13,
+  "민감도": 11,
+  "연도제외": 14,
+  "대안": 11
+ },
+ "criteria": {
+  "credible_same_min": [
+   75,
+   100
+  ],
+  "same_direction_min": [
+   95,
+   100
+  ]
+ },
+ "extra_files": [
+  "00_사양_고정.md",
+  "자료대조/01_원표_칸별_CIRC_E.csv",
+  "자료대조/20_VIF.csv",
+  "자료대조/21_변수_칸상태.csv",
+  "코드/01_raw_celljoin_E.py",
+  "코드/02_panel_spec.py"
+ ]
+}
